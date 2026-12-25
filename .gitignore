@@ -1,29 +1,23 @@
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 .venv/
 venv/
-*.vlt
-*.enc
-*.db
-*.wal
-*.jsonl
-*.cp
+uv.lock
+
+# Secrets and environment
+.env
+.env.*
+*.pem
+
+# Honeypot runtime artifacts
 *.key
-*.crt
-*.csr
-*.srl
-.osv_cache.json
-*.o
-*.s
-*.profraw
-*.profdata
-fuzz_ini
-test_ini
-test_ini_cov
-vuln_unprotected
-vuln_canary
-vuln_pie
-vuln_safe_asan
-bench
-guess
+*.jsonl
+host_key*
+logs/

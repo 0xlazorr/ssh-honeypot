@@ -37,5 +37,10 @@ class AttemptLogger:
         line = json.dumps(record, ensure_ascii=False) + "\n"
         with self._lock:
             fd = os.open(str(self.log_path), os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
+            try:
+                os.fchmod(fd, 0o600)
+            except Exception:
+                os.close(fd)
+                raise
             with os.fdopen(fd, "a", encoding="utf-8") as f:
                 f.write(line)
